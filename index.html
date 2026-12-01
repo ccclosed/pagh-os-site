@@ -78,7 +78,7 @@
     <p class="sub">
       Pagh-OS — <b>64-битное ядро на Rust</b> (<code>#![no_std]</code>), которое загружается через
       Limine на реальном UEFI. Своя ext2 с журналом <b>write-ahead-log</b>, собственный стек
-      <b>TCP/IP</b>, framebuffer-GUI с paint и nano+, <b>Linux-бинарники</b> и apt с проверкой
+      <b>TCP/IP</b>, framebuffer-GUI с paint и nano+, userspace-композитор desktop, <b>Linux-бинарники</b> и apt с проверкой
       OpenPGP-подписей Debian — всё в одном дереве исходников.
     </p>
 
@@ -124,7 +124,7 @@ Type 'help' for available commands
 <span class="prompt">pagh:/&gt;</span> <span class="caret" aria-hidden="true"></span></pre>
   </div>
   <div class="terminal-caption">
-    <span>24 с реальной загрузки QEMU/OVMF: boot → shell → paint → nano+ → темы.</span>
+    <span>18 с реальной загрузки QEMU/OVMF: boot → desktop → терминал → /etc/os-release.</span>
     <a href="https://github.com/ccclosed/Pagh-OS/blob/main/docs/demo.mp4" target="_blank" rel="noopener">demo.mp4 ↗</a>
   </div>
 </section>
@@ -187,7 +187,7 @@ Type 'help' for available commands
           <h3>Демо-образ</h3>
           <span class="meta">x86_64 · QEMU</span>
         </div>
-        <p>Загрузочный образ из релиза: внутри shell, paint, nano+ и темы. Скачали — запустили.</p>
+        <p>Загрузочный образ из релиза: внутри desktop с композитором и терминалом, плюс консольный shell, paint, nano+ и темы. Скачали — запустили.</p>
         <div class="code">
           <button class="copy" type="button">копировать</button>
           <pre><code>tar xzf pagh-demo-x86_64.tar.gz
@@ -313,6 +313,12 @@ run.cmd run release</code></pre>
       </article>
 
       <article class="feature">
+        <div class="feature-top"><span class="glyph" aria-hidden="true">▤</span><h3>Desktop</h3><span class="tag">compositor</span></div>
+        <p>Userspace-композитор поверх <code>/dev/fb0</code> и <code>/dev/input/event0</code>: окна, док и меню, общие поверхности через <code>memfd</code> и <code>SCM_RIGHTS</code>. Клиенты — <code>pagh-files</code> и <code>pagh-terminal</code>.</p>
+        <ul><li>PDP/1</li><li>memfd</li><li>evdev</li></ul>
+      </article>
+
+      <article class="feature">
         <div class="feature-top"><span class="glyph" aria-hidden="true">⌸</span><h3>USB</h3><span class="tag">drivers</span></div>
         <p>Собственный xHCI: клавиатуры и мыши по boot-протоколу, hub-тайминги как в <code>hub.c</code>, Reset Endpoint при сбое. Плюс RNDIS поверх того же контроллера — сеть через телефон.</p>
         <ul><li>xHCI</li><li>HID</li><li>RNDIS</li></ul>
@@ -334,9 +340,9 @@ run.cmd run release</code></pre>
     </div>
 
     <figure class="demo-card reveal">
-      <img src="assets/img/demo.gif" alt="Запись pagh в QEMU: shell, paint, nano+ и темы" width="960" height="600" loading="lazy">
+      <img src="assets/img/demo.gif" alt="Запись pagh в QEMU: desktop-композитор и терминальное окно" width="960" height="600" loading="lazy">
       <figcaption class="demo-meta">
-        <span><b>Демо из QEMU</b> — shell, paint, nano+, темы</span>
+        <span><b>Демо из QEMU</b> — desktop, композитор, терминал</span>
         <span><a href="https://github.com/ccclosed/Pagh-OS/blob/main/docs/demo.mp4" target="_blank" rel="noopener">docs/demo.mp4 ↗</a> · <a href="https://github.com/ccclosed/Pagh-OS/blob/main/docs/demo.gif" target="_blank" rel="noopener">gif</a></span>
       </figcaption>
     </figure>
