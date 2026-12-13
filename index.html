@@ -63,69 +63,117 @@
 </header>
 
 <main id="main">
+
 <!-- ── hero ────────────────────────────────────────────────────────────── -->
 <section class="hero" id="top">
   <div class="hero-pixels" aria-hidden="true"></div>
-
   <div class="wrap hero-inner">
-    <a class="announce" href="https://github.com/ccclosed/Pagh-OS/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
-      <span><b>pagh 2.24.0</b> — Linux-бинарники, CPython 3.16 и apt по HTTPS</span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-
-    <h1>Маленькое ядро.<br>Настоящая ОС.<span class="cursor" aria-hidden="true"></span></h1>
-
-    <p class="sub">
-      Pagh-OS — <b>64-битное ядро на Rust</b> (<code>#![no_std]</code>), которое загружается через
-      Limine на реальном UEFI. Своя ext2 с журналом <b>write-ahead-log</b>, собственный стек
-      <b>TCP/IP</b>, framebuffer-GUI с paint и nano+, userspace-композитор desktop, <b>Linux-бинарники</b> и apt с проверкой
-      OpenPGP-подписей Debian — всё в одном дереве исходников.
-    </p>
-
-    <div class="hero-actions">
-      <a class="btn" href="https://github.com/ccclosed/Pagh-OS/releases/tag/2.24.0-demo" target="_blank" rel="noopener">
-        <svg class="ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5-9-5.5Z"/></svg>
-        Запустить демо
+    <div class="hero-copy">
+      <a class="announce" href="https://github.com/ccclosed/Pagh-OS/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
+        <span class="announce-live" aria-hidden="true"></span>
+        <span><b>pagh 2.24.0</b> · система уже загружается</span>
+        <span class="arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="btn btn-ghost" href="#shots">Смотреть скриншоты →</a>
+      <span class="eyebrow">Операционная система · x86_64</span>
+      <h1>Система,<br>собранная<br><em>своими руками.</em></h1>
+      <p class="sub">Своё ядро на Rust, собственные сеть и файловая система, настоящий рабочий стол. От первого байта после UEFI до окна с работающим приложением — всё можно проследить в исходниках.</p>
+      <div class="hero-actions">
+        <a class="btn" href="https://github.com/ccclosed/Pagh-OS/releases/tag/2.24.0-demo" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5-9-5.5Z"/></svg>
+          Запустить демо
+        </a>
+        <a class="btn btn-ghost" href="#shots">Посмотреть на рабочий стол <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-specs" aria-label="Ключевые характеристики">
+        <div><b>Rust</b><span>#![no_std]</span></div>
+        <div><b>UEFI</b><span>загрузка Limine</span></div>
+        <div><b>ring 3</b><span>свои приложения</span></div>
+      </div>
     </div>
 
-    <p class="hero-hint">одна команда · qemu-system-x86_64 + OVMF · тулчейн Rust не нужен</p>
-  </div>
-
-  <div class="terminal" role="img" aria-label="Лог загрузки pagh в QEMU">
-    <div class="terminal-bar">
-      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="title">pagh — boot · QEMU/OVMF</span>
-      <span class="right">framebuffer 1280×800</span>
+    <div class="hero-visual" aria-label="Рабочий стол pagh OS">
+      <div class="visual-glow" aria-hidden="true"></div>
+      <div class="visual-index" aria-hidden="true">PAGH SYSTEM / 01</div>
+      <div class="screen-shell">
+        <div class="screen-bar">
+          <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>pagh — рабочий стол</span>
+          <span class="screen-status"><i></i> QEMU / UEFI</span>
+        </div>
+        <img src="assets/img/desktop-concept.png" alt="Рабочий стол pagh OS с окнами и панелью приложений" width="1280" height="800" fetchpriority="high">
+        <div class="screen-foot"><span>FRAMEBUFFER</span><span>1280 × 800</span></div>
+      </div>
+      <div class="visual-chip chip-one"><span class="chip-mark">✳</span><span><b>свой compositor</b><small>окна · панели · ввод</small></span></div>
+      <div class="visual-chip chip-two"><span class="chip-mark">⌘</span><span><b>ядро на Rust</b><small>без стандартной библиотеки</small></span></div>
     </div>
-    <pre class="terminal-body"><span class="info">[INFO]</span> serial
-<span class="info">[INFO]</span> base revision
-<span class="info">[INFO]</span> limine responses
-<span class="info">[INFO]</span> gdt + idt
-<span class="info">[INFO]</span> syscalls
-<span class="info">[INFO]</span> pmm
-<span class="info">[INFO]</span> vmm
-<span class="info">[INFO]</span> heap
-<span class="info">[INFO]</span> apic
-<span class="info">[INFO]</span> drivers
-<span class="info">[INFO]</span> virtio
-<span class="info">[INFO]</span> scheduler
-<span class="info">[INFO]</span> vfs
-<span class="info">[INFO]</span> ext2 mounted at /mnt
-<span class="info">[INFO]</span> net
-<span class="ok">Hello from ring3 user process!</span>
-<span class="info">[INFO]</span> interrupts enabled
-<span class="info">[INFO]</span> net: DHCP lease acquired: 10.0.2.15/24 gw 10.0.2.2
-========================================
-&nbsp;&nbsp; Welcome to pagh OS Shell!
-========================================
-Type 'help' for available commands
-<span class="prompt">pagh:/&gt;</span> <span class="caret" aria-hidden="true"></span></pre>
   </div>
-  <div class="terminal-caption">
-    <span>18 с реальной загрузки QEMU/OVMF: boot → desktop → терминал → /etc/os-release.</span>
-    <a href="https://github.com/ccclosed/Pagh-OS/blob/main/docs/demo.mp4" target="_blank" rel="noopener">demo.mp4 ↗</a>
+  <div class="hero-bottom wrap">
+    <span class="hero-bottom-label">СОБРАНО С НУЛЯ</span>
+    <div class="hero-tags"><span>ext2 + WAL</span><span>свой TCP/IP</span><span>Linux ELF</span><span>apt по HTTPS</span><span>paint · nano+</span></div>
+    <a href="#features">Что внутри <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<!-- ── screenshots ─────────────────────────────────────────────────────── -->
+<section class="section" id="shots">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">скриншоты</span>
+        <h2>Всё это — сырой framebuffer</h2>
+        <p class="lede">Каждый кадр — снимок QEMU 1280×800: эти пиксели рисует само ядро. Ни хостового рендеринга шрифтов, ни сборки скриншотов.</p>
+      </div>
+      <a class="link-more" href="https://github.com/ccclosed/Pagh-OS/blob/main/README.md#скриншоты" target="_blank" rel="noopener">Все кадры →</a>
+    </div>
+
+    <figure class="demo-card reveal">
+      <img src="assets/img/demo.gif" alt="Запись pagh в QEMU: desktop-композитор и терминальное окно" width="960" height="600" loading="lazy">
+      <figcaption class="demo-meta">
+        <span><b>Демо из QEMU</b> — desktop, композитор, терминал</span>
+        <span><a href="https://github.com/ccclosed/Pagh-OS/blob/main/docs/demo.mp4" target="_blank" rel="noopener">docs/demo.mp4 ↗</a> · <a href="https://github.com/ccclosed/Pagh-OS/blob/main/docs/demo.gif" target="_blank" rel="noopener">gif</a></span>
+      </figcaption>
+    </figure>
+
+    <div class="shots">
+      <button class="shot" type="button" data-full="assets/img/shell.png" data-title="Интерактивный shell">
+        <img src="assets/img/shell.png" alt="Консоль pagh: ifconfig, ls, cat и цветной prompt" width="1280" height="800" loading="lazy">
+        <figcaption><span>Shell: prompt, история, completion</span><span>console</span></figcaption>
+      </button>
+      <button class="shot" type="button" data-full="assets/img/paint.png" data-title="Приложение paint">
+        <img src="assets/img/paint.png" alt="Окно paint: палитра, инструменты и нарисованные фигуры" width="1280" height="800" loading="lazy">
+        <figcaption><span>paint: окно, палитра, инструменты</span><span>ring 3</span></figcaption>
+      </button>
+      <button class="shot" type="button" data-full="assets/img/nano.png" data-title="Редактор nano+">
+        <img src="assets/img/nano.png" alt="Полноэкранный редактор nano+ с файловым деревом" width="1280" height="800" loading="lazy">
+        <figcaption><span>nano+: дерево файлов, undo</span><span>fullscreen</span></figcaption>
+      </button>
+      <button class="shot" type="button" data-full="assets/img/settings.png" data-title="Панель settings">
+        <img src="assets/img/settings.png" alt="Панель settings с выбором темы и обоев" width="1280" height="800" loading="lazy">
+        <figcaption><span>settings: темы и обои</span><span>live repaint</span></figcaption>
+      </button>
+      <button class="shot" type="button" data-full="assets/img/themes.png" data-title="Тема и обои">
+        <img src="assets/img/themes.png" alt="Тема и обои, применённые к работающей консоли" width="1280" height="800" loading="lazy">
+        <figcaption><span>Тема и обои на живой консоли</span><span>redraw</span></figcaption>
+      </button>
+      <button class="shot" type="button" data-full="assets/img/apt.png" data-title="apt update по HTTPS">
+        <img src="assets/img/apt.png" alt="apt update: загрузка индекса Debian по TLS 1.3" width="1280" height="800" loading="lazy">
+        <figcaption><span>apt update по HTTPS</span><span>TLS 1.3</span></figcaption>
+      </button>
+      <button class="shot" type="button" data-full="assets/img/selftest.png" data-title="In-QEMU selftest">
+        <img src="assets/img/selftest.png" alt="selftest: прогон property-набора ядра и вердикт на serial" width="1280" height="800" loading="lazy">
+        <figcaption><span>selftest: вердикт на serial</span><span>in-kernel</span></figcaption>
+      </button>
+      <button class="shot" type="button" data-full="assets/img/selection.png" data-title="Выделение мышью">
+        <img src="assets/img/selection.png" alt="Выделение текста консоли мышью и клипборд сессии" width="1280" height="800" loading="lazy">
+        <figcaption><span>Выделение мышью и клипборд</span><span>mouse</span></figcaption>
+      </button>
+      <div class="shots-cta">
+        <div>
+          <div>ещё 12 кадров и MP4</div>
+          <div><a href="https://github.com/ccclosed/Pagh-OS/tree/main/docs" target="_blank" rel="noopener">docs/ на GitHub →</a></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -164,6 +212,171 @@ Type 'help' for available commands
           <a href="https://github.com/ccclosed/Pagh-OS/blob/main/SECURITY.md" target="_blank" rel="noopener" aria-label="Модель безопасности">↗</a>
         </div>
       </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ── features ────────────────────────────────────────────────────────── -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">подсистемы</span>
+        <h2>Каждая подсистема — своя</h2>
+        <p class="lede">Ни одного внешнего сетевого крейта, ни готового TCP/IP, ни готовой ФС. Всё, что ниже, живёт в <code>src/</code> и документирует себя.</p>
+      </div>
+      <a class="link-more" href="https://github.com/ccclosed/Pagh-OS/blob/main/src/README.md" target="_blank" rel="noopener">src/README.md →</a>
+    </div>
+
+    <div class="feature-grid reveal">
+      <article class="feature">
+        <div class="feature-top"><span class="glyph" aria-hidden="true">▛</span><h3>Ядро и память</h3><span class="tag">arch · memory</span></div>
+        <p>GDT/IDT/TSS/IST, битмапный PMM, 4-уровневый VMM с <code>map_mmio</code>, куча на galloc, ACPI (MADT), LAPIC и I/O APIC. SSE включается для ring 3, само ядро — soft-float.</p>
+        <ul><li>no_std</li><li>SMEP</li><li>W^X / NX</li></ul>
+      </article>
+
+      <article class="feature">
+        <div class="feature-top"><span class="glyph" aria-hidden="true">⌁</span><h3>Загрузка</h3><span class="tag">boot · drivers</span></div>
+        <p>Limine/UEFI поднимает ядро, framebuffer-консоль 1280×800 получает цветной prompt и статус-строку. Disk-меню листит разделы и ничего не стирает без человека.</p>
+        <ul><li>Limine</li><li>OVMF</li><li>disk-меню</li></ul>
+      </article>
+
+      <article class="feature">
+        <div class="feature-top"><span class="glyph" aria-hidden="true">⛁</span><h3>Файлы</h3><span class="tag">fs · vfs</span></div>
+        <p>ext2-совместимая read/write ФС с несколькими группами блоков и журналом write-ahead-log: большие записи коммитятся ограниченными порциями, том масштаба GiB. virtio-blk, NVMe, GPT/MBR.</p>
+        <ul><li>ext2</li><li>WAL</li><li>NVMe</li></ul>
+      </article>
+
+      <article class="feature">
+        <div class="feature-top"><span class="glyph" aria-hidden="true">⇄</span><h3>Сеть</h3><span class="tag">net</span></div>
+        <p>Свой dual-stack TCP/IP: ARP, ICMP, DHCPv4, IPv6 NDP/SLAAC, TCP с window scaling, SACK и Reno, UDP-сокеты, DNS A+AAAA. Поверх e1000 или USB-RNDIS (тетеринг телефона).</p>
+        <ul><li>IPv4 + IPv6</li><li>TCP/SACK</li><li>RNDIS</li></ul>
+      </article>
+
+      <article class="feature">
+        <div class="feature-top"><span class="glyph" aria-hidden="true">▤</span><h3>GUI во framebuffer</h3><span class="tag">drivers · shell</span></div>
+        <p>Консоль рисует через RAM shadow buffer и выталкивает кадр один раз: простаивающий shell спит. 2D-примитивы, программный курсор, окно <code>paint</code> с палитрой, редактор <code>nano+</code>, панель <code>settings</code>.</p>
+        <ul><li>paint</li><li>nano+</li><li>settings</li></ul>
+      </article>
+
+      <article class="feature">
+        <div class="feature-top"><span class="glyph" aria-hidden="true">◫</span><h3>Процессы</h3><span class="tag">task</span></div>
+        <p>Вытесняющий round-robin планировщик ~1 кГц, потоки ядра, ring-3 процессы, <code>SYSCALL</code>/<code>int 0x80</code>, POSIX-сигналы, process groups и job control, <code>fork</code>/<code>clone</code> с COW.</p>
+        <ul><li>ring 3</li><li>signals</li><li>job control</li></ul>
+      </article>
+
+      <article class="feature">
+        <div class="feature-top"><span class="glyph" aria-hidden="true">λ</span><h3>Linux-бинарники</h3><span class="tag">linux</span></div>
+        <p>Статические и glibc-dynamic ELF x86_64 исполняются в ring 3: <code>epoll</code>/<code>eventfd</code>, unix-сокеты, raw-mode <code>termios</code>, синтетический procfs. Внутри работает <strong>CPython 3.16</strong> и Lua 5.5.</p>
+        <ul><li>glibc ELF</li><li>CPython</li><li>procfs</li></ul>
+      </article>
+
+      <article class="feature">
+        <div class="feature-top"><span class="glyph" aria-hidden="true">▣</span><h3>apt по HTTPS</h3><span class="tag">pkg</span></div>
+        <p><code>apt update</code>/<code>install</code> скачивает Debian-индекс по TLS 1.3, потоково разжимает gzip/xz/zstd и ставит <code>.deb</code>. Три независимых проверки: сертификат, подпись <code>InRelease</code>, SHA-256 и размер.</p>
+        <ul><li>TLS 1.3</li><li>OpenPGP</li><li>sha256</li></ul>
+      </article>
+
+      <article class="feature">
+        <div class="feature-top"><span class="glyph" aria-hidden="true">▤</span><h3>Desktop</h3><span class="tag">compositor</span></div>
+        <p>Userspace-композитор поверх <code>/dev/fb0</code> и <code>/dev/input/event0</code>: окна, док и меню, общие поверхности через <code>memfd</code> и <code>SCM_RIGHTS</code>. Клиенты — <code>pagh-files</code> и <code>pagh-terminal</code>.</p>
+        <ul><li>PDP/1</li><li>memfd</li><li>evdev</li></ul>
+      </article>
+
+      <article class="feature">
+        <div class="feature-top"><span class="glyph" aria-hidden="true">⌸</span><h3>USB</h3><span class="tag">drivers</span></div>
+        <p>Собственный xHCI: клавиатуры и мыши по boot-протоколу, hub-тайминги как в <code>hub.c</code>, Reset Endpoint при сбое. Плюс RNDIS поверх того же контроллера — сеть через телефон.</p>
+        <ul><li>xHCI</li><li>HID</li><li>RNDIS</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── architecture ────────────────────────────────────────────────────── -->
+<section class="section" id="arch">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">архитектура</span>
+        <h2>Один крейт. Плоское дерево.</h2>
+        <p class="lede">Подсистемы не прячутся за внешними сервисами: это модули одного <code>src/</code>, и каждый папка-модуль объясняет свой дизайн.</p>
+      </div>
+      <a class="link-more" href="https://github.com/ccclosed/Pagh-OS/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md →</a>
+    </div>
+
+    <div class="arch-grid">
+      <div class="arch-list reveal">
+        <div class="arch-row"><code>arch/</code><span>CPU: GDT/IDT/TSS/IST, SYSCALL, int 0x80, Linux-compat</span></div>
+        <div class="arch-row"><code>memory/</code><span>PMM, 4-уровневый VMM, map_mmio, куча galloc</span></div>
+        <div class="arch-row"><code>drivers/</code><span>framebuffer, PS/2, virtio, NVMe, xHCI, HID, RNDIS</span></div>
+        <div class="arch-row"><code>fs/</code><span>ext2 read/write, WAL-журнал, GPT/MBR</span></div>
+        <div class="arch-row"><code>vfs/</code><span>узлы, права, монтирования, синтетический procfs</span></div>
+        <div class="arch-row"><code>net/</code><span>ARP/ICMP/DHCPv4, IPv6 NDP/SLAAC, TCP/SACK, DNS</span></div>
+        <div class="arch-row"><code>pkg/</code><span>apt: индексы, .deb, OpenPGP, TLS 1.3</span></div>
+        <div class="arch-row"><code>task/</code><span>планировщик, потоки, сигналы, FPU, Linux-compat</span></div>
+        <div class="arch-row"><code>shell/</code><span>интерпретатор, команды и GUI-приложения</span></div>
+        <div class="arch-row"><code>security/</code><span>unsafe-policy и границы ring 3</span></div>
+        <div class="arch-row"><code>boot.rs</code><span>порядок загрузки, каждая фаза — fallible-шаг</span></div>
+        <div class="arch-row"><code>provision.rs</code><span>идемпотентный first-boot: скелет /mnt и релиз</span></div>
+      </div>
+
+      <div class="arch-side reveal">
+        <h3>Порядок загрузки</h3>
+        <div class="code">
+          <button class="copy" type="button">копировать</button>
+          <pre><code>serial → base revision → limine
+gdt + idt → syscalls → pmm
+vmm → heap → apic → drivers
+virtio → scheduler → vfs
+ext2 mounted at /mnt
+net → interrupts enabled
+<span class="c"># DHCP lease приходит асинхронно</span></code></pre>
+        </div>
+        <h3>Цифры</h3>
+        <ul>
+          <li><b>1280×800</b> — framebuffer, 32 bpp</li>
+          <li><b>8×18</b> — ячейка антиалиасного Fira Code</li>
+          <li><b>~1 кГц</b> — тик вытесняющего планировщика</li>
+          <li><b>0</b> — внешних сетевых крейтов</li>
+          <li><b>4</b> — запиненных корневых CA для TLS</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── tests ───────────────────────────────────────────────────────────── -->
+<section class="section" id="tests">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">проверяемость</span>
+        <h2>Проверяется, а не декларируется</h2>
+        <p class="lede">Шесть гейтов на каждый коммит: форматирование, debug- и release-сборка, host-тесты, unsafe-policy и сверка утверждений AGENTS.md с деревом.</p>
+      </div>
+      <a class="link-more" href="https://github.com/ccclosed/Pagh-OS/blob/main/tools/README.md" target="_blank" rel="noopener">tools/README.md →</a>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b>561</b><span>host property-тестов, 0 падений</span></div>
+      <div class="stat"><b>6</b><span>CI-гейтов на каждый коммит</span></div>
+      <div class="stat"><b>~1 кГц</b><span>тик вытесняющего планировщика</span></div>
+      <div class="stat"><b>24 с</b><span>демо: boot, shell, paint, nano+</span></div>
+    </div>
+
+    <div class="cards-3">
+      <article class="card reveal">
+        <div class="card-head"><span class="glyph" aria-hidden="true">✓</span><h3>selftest в ядре</h3><span class="meta">serial</span></div>
+        <p>Команда <code>selftest</code> гоняет property/regression-набор против живого состояния ядра: PMM, VMM, ext2, VFS, планировщик, сигналы, парсеры TLS/apt. Вердикт печатается машинно-проверяемым на serial.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-head"><span class="glyph" aria-hidden="true">⌗</span><h3>host property-тесты</h3><span class="meta">proptest</span></div>
+        <p>Чистая логика ядра подключается в <code>host-tests/</code> через <code>#[path]</code> — тесты исполняют те же файлы, которые компилирует ядро. Новый чистый модуль без свойства считается подозрительным.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-head"><span class="glyph" aria-hidden="true">▶</span><h3>E2E в QEMU</h3><span class="meta">tools/e2e.py</span></div>
+        <p>Гостевой драйвер прогоняет сценарии <code>selftest</code>, <code>local-mirror</code>, <code>live-update</code>, <code>bigindex</code> и <code>shell</code>. Маркер <code>[BOOTID]</code> доказывает, что вердикт принадлежит именно этому прогону.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -251,198 +464,6 @@ run.cmd run release</code></pre>
   </div>
 </section>
 
-<!-- ── features ────────────────────────────────────────────────────────── -->
-<section class="section" id="features">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow">подсистемы</span>
-        <h2>Каждая подсистема — своя</h2>
-        <p class="lede">Ни одного внешнего сетевого крейта, ни готового TCP/IP, ни готовой ФС. Всё, что ниже, живёт в <code>src/</code> и документирует себя.</p>
-      </div>
-      <a class="link-more" href="https://github.com/ccclosed/Pagh-OS/blob/main/src/README.md" target="_blank" rel="noopener">src/README.md →</a>
-    </div>
-
-    <div class="feature-grid reveal">
-      <article class="feature">
-        <div class="feature-top"><span class="glyph" aria-hidden="true">▛</span><h3>Ядро и память</h3><span class="tag">arch · memory</span></div>
-        <p>GDT/IDT/TSS/IST, битмапный PMM, 4-уровневый VMM с <code>map_mmio</code>, куча на galloc, ACPI (MADT), LAPIC и I/O APIC. SSE включается для ring 3, само ядро — soft-float.</p>
-        <ul><li>no_std</li><li>SMEP</li><li>W^X / NX</li></ul>
-      </article>
-
-      <article class="feature">
-        <div class="feature-top"><span class="glyph" aria-hidden="true">⌁</span><h3>Загрузка</h3><span class="tag">boot · drivers</span></div>
-        <p>Limine/UEFI поднимает ядро, framebuffer-консоль 1280×800 получает цветной prompt и статус-строку. Disk-меню листит разделы и ничего не стирает без человека.</p>
-        <ul><li>Limine</li><li>OVMF</li><li>disk-меню</li></ul>
-      </article>
-
-      <article class="feature">
-        <div class="feature-top"><span class="glyph" aria-hidden="true">⛁</span><h3>Файлы</h3><span class="tag">fs · vfs</span></div>
-        <p>ext2-совместимая read/write ФС с несколькими группами блоков и журналом write-ahead-log: большие записи коммитятся ограниченными порциями, том масштаба GiB. virtio-blk, NVMe, GPT/MBR.</p>
-        <ul><li>ext2</li><li>WAL</li><li>NVMe</li></ul>
-      </article>
-
-      <article class="feature">
-        <div class="feature-top"><span class="glyph" aria-hidden="true">⇄</span><h3>Сеть</h3><span class="tag">net</span></div>
-        <p>Свой dual-stack TCP/IP: ARP, ICMP, DHCPv4, IPv6 NDP/SLAAC, TCP с window scaling, SACK и Reno, UDP-сокеты, DNS A+AAAA. Поверх e1000 или USB-RNDIS (тетеринг телефона).</p>
-        <ul><li>IPv4 + IPv6</li><li>TCP/SACK</li><li>RNDIS</li></ul>
-      </article>
-
-      <article class="feature">
-        <div class="feature-top"><span class="glyph" aria-hidden="true">▤</span><h3>GUI во framebuffer</h3><span class="tag">drivers · shell</span></div>
-        <p>Консоль рисует через RAM shadow buffer и выталкивает кадр один раз: простаивающий shell спит. 2D-примитивы, программный курсор, окно <code>paint</code> с палитрой, редактор <code>nano+</code>, панель <code>settings</code>.</p>
-        <ul><li>paint</li><li>nano+</li><li>settings</li></ul>
-      </article>
-
-      <article class="feature">
-        <div class="feature-top"><span class="glyph" aria-hidden="true">◫</span><h3>Процессы</h3><span class="tag">task</span></div>
-        <p>Вытесняющий round-robin планировщик ~1 кГц, потоки ядра, ring-3 процессы, <code>SYSCALL</code>/<code>int 0x80</code>, POSIX-сигналы, process groups и job control, <code>fork</code>/<code>clone</code> с COW.</p>
-        <ul><li>ring 3</li><li>signals</li><li>job control</li></ul>
-      </article>
-
-      <article class="feature">
-        <div class="feature-top"><span class="glyph" aria-hidden="true">λ</span><h3>Linux-бинарники</h3><span class="tag">linux</span></div>
-        <p>Статические и glibc-dynamic ELF x86_64 исполняются в ring 3: <code>epoll</code>/<code>eventfd</code>, unix-сокеты, raw-mode <code>termios</code>, синтетический procfs. Внутри работает <strong>CPython 3.16</strong> и Lua 5.5.</p>
-        <ul><li>glibc ELF</li><li>CPython</li><li>procfs</li></ul>
-      </article>
-
-      <article class="feature">
-        <div class="feature-top"><span class="glyph" aria-hidden="true">▣</span><h3>apt по HTTPS</h3><span class="tag">pkg</span></div>
-        <p><code>apt update</code>/<code>install</code> скачивает Debian-индекс по TLS 1.3, потоково разжимает gzip/xz/zstd и ставит <code>.deb</code>. Три независимых проверки: сертификат, подпись <code>InRelease</code>, SHA-256 и размер.</p>
-        <ul><li>TLS 1.3</li><li>OpenPGP</li><li>sha256</li></ul>
-      </article>
-
-      <article class="feature">
-        <div class="feature-top"><span class="glyph" aria-hidden="true">▤</span><h3>Desktop</h3><span class="tag">compositor</span></div>
-        <p>Userspace-композитор поверх <code>/dev/fb0</code> и <code>/dev/input/event0</code>: окна, док и меню, общие поверхности через <code>memfd</code> и <code>SCM_RIGHTS</code>. Клиенты — <code>pagh-files</code> и <code>pagh-terminal</code>.</p>
-        <ul><li>PDP/1</li><li>memfd</li><li>evdev</li></ul>
-      </article>
-
-      <article class="feature">
-        <div class="feature-top"><span class="glyph" aria-hidden="true">⌸</span><h3>USB</h3><span class="tag">drivers</span></div>
-        <p>Собственный xHCI: клавиатуры и мыши по boot-протоколу, hub-тайминги как в <code>hub.c</code>, Reset Endpoint при сбое. Плюс RNDIS поверх того же контроллера — сеть через телефон.</p>
-        <ul><li>xHCI</li><li>HID</li><li>RNDIS</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ── screenshots ─────────────────────────────────────────────────────── -->
-<section class="section" id="shots">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow">скриншоты</span>
-        <h2>Всё это — сырой framebuffer</h2>
-        <p class="lede">Каждый кадр — снимок QEMU 1280×800: эти пиксели рисует само ядро. Ни хостового рендеринга шрифтов, ни сборки скриншотов.</p>
-      </div>
-      <a class="link-more" href="https://github.com/ccclosed/Pagh-OS/blob/main/README.md#скриншоты" target="_blank" rel="noopener">Все кадры →</a>
-    </div>
-
-    <figure class="demo-card reveal">
-      <img src="assets/img/demo.gif" alt="Запись pagh в QEMU: desktop-композитор и терминальное окно" width="960" height="600" loading="lazy">
-      <figcaption class="demo-meta">
-        <span><b>Демо из QEMU</b> — desktop, композитор, терминал</span>
-        <span><a href="https://github.com/ccclosed/Pagh-OS/blob/main/docs/demo.mp4" target="_blank" rel="noopener">docs/demo.mp4 ↗</a> · <a href="https://github.com/ccclosed/Pagh-OS/blob/main/docs/demo.gif" target="_blank" rel="noopener">gif</a></span>
-      </figcaption>
-    </figure>
-
-    <div class="shots">
-      <button class="shot" type="button" data-full="assets/img/shell.png" data-title="Интерактивный shell">
-        <img src="assets/img/shell.png" alt="Консоль pagh: ifconfig, ls, cat и цветной prompt" width="1280" height="800" loading="lazy">
-        <figcaption><span>Shell: prompt, история, completion</span><span>console</span></figcaption>
-      </button>
-      <button class="shot" type="button" data-full="assets/img/paint.png" data-title="Приложение paint">
-        <img src="assets/img/paint.png" alt="Окно paint: палитра, инструменты и нарисованные фигуры" width="1280" height="800" loading="lazy">
-        <figcaption><span>paint: окно, палитра, инструменты</span><span>ring 3</span></figcaption>
-      </button>
-      <button class="shot" type="button" data-full="assets/img/nano.png" data-title="Редактор nano+">
-        <img src="assets/img/nano.png" alt="Полноэкранный редактор nano+ с файловым деревом" width="1280" height="800" loading="lazy">
-        <figcaption><span>nano+: дерево файлов, undo</span><span>fullscreen</span></figcaption>
-      </button>
-      <button class="shot" type="button" data-full="assets/img/settings.png" data-title="Панель settings">
-        <img src="assets/img/settings.png" alt="Панель settings с выбором темы и обоев" width="1280" height="800" loading="lazy">
-        <figcaption><span>settings: темы и обои</span><span>live repaint</span></figcaption>
-      </button>
-      <button class="shot" type="button" data-full="assets/img/themes.png" data-title="Тема и обои">
-        <img src="assets/img/themes.png" alt="Тема и обои, применённые к работающей консоли" width="1280" height="800" loading="lazy">
-        <figcaption><span>Тема и обои на живой консоли</span><span>redraw</span></figcaption>
-      </button>
-      <button class="shot" type="button" data-full="assets/img/apt.png" data-title="apt update по HTTPS">
-        <img src="assets/img/apt.png" alt="apt update: загрузка индекса Debian по TLS 1.3" width="1280" height="800" loading="lazy">
-        <figcaption><span>apt update по HTTPS</span><span>TLS 1.3</span></figcaption>
-      </button>
-      <button class="shot" type="button" data-full="assets/img/selftest.png" data-title="In-QEMU selftest">
-        <img src="assets/img/selftest.png" alt="selftest: прогон property-набора ядра и вердикт на serial" width="1280" height="800" loading="lazy">
-        <figcaption><span>selftest: вердикт на serial</span><span>in-kernel</span></figcaption>
-      </button>
-      <button class="shot" type="button" data-full="assets/img/selection.png" data-title="Выделение мышью">
-        <img src="assets/img/selection.png" alt="Выделение текста консоли мышью и клипборд сессии" width="1280" height="800" loading="lazy">
-        <figcaption><span>Выделение мышью и клипборд</span><span>mouse</span></figcaption>
-      </button>
-      <div class="shots-cta">
-        <div>
-          <div>ещё 12 кадров и MP4</div>
-          <div><a href="https://github.com/ccclosed/Pagh-OS/tree/main/docs" target="_blank" rel="noopener">docs/ на GitHub →</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── architecture ────────────────────────────────────────────────────── -->
-<section class="section" id="arch">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow">архитектура</span>
-        <h2>Один крейт. Плоское дерево.</h2>
-        <p class="lede">Подсистемы не прячутся за внешними сервисами: это модули одного <code>src/</code>, и каждый папка-модуль объясняет свой дизайн.</p>
-      </div>
-      <a class="link-more" href="https://github.com/ccclosed/Pagh-OS/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md →</a>
-    </div>
-
-    <div class="arch-grid">
-      <div class="arch-list reveal">
-        <div class="arch-row"><code>arch/</code><span>CPU: GDT/IDT/TSS/IST, SYSCALL, int 0x80, Linux-compat</span></div>
-        <div class="arch-row"><code>memory/</code><span>PMM, 4-уровневый VMM, map_mmio, куча galloc</span></div>
-        <div class="arch-row"><code>drivers/</code><span>framebuffer, PS/2, virtio, NVMe, xHCI, HID, RNDIS</span></div>
-        <div class="arch-row"><code>fs/</code><span>ext2 read/write, WAL-журнал, GPT/MBR</span></div>
-        <div class="arch-row"><code>vfs/</code><span>узлы, права, монтирования, синтетический procfs</span></div>
-        <div class="arch-row"><code>net/</code><span>ARP/ICMP/DHCPv4, IPv6 NDP/SLAAC, TCP/SACK, DNS</span></div>
-        <div class="arch-row"><code>pkg/</code><span>apt: индексы, .deb, OpenPGP, TLS 1.3</span></div>
-        <div class="arch-row"><code>task/</code><span>планировщик, потоки, сигналы, FPU, Linux-compat</span></div>
-        <div class="arch-row"><code>shell/</code><span>интерпретатор, команды и GUI-приложения</span></div>
-        <div class="arch-row"><code>security/</code><span>unsafe-policy и границы ring 3</span></div>
-        <div class="arch-row"><code>boot.rs</code><span>порядок загрузки, каждая фаза — fallible-шаг</span></div>
-        <div class="arch-row"><code>provision.rs</code><span>идемпотентный first-boot: скелет /mnt и релиз</span></div>
-      </div>
-
-      <div class="arch-side reveal">
-        <h3>Порядок загрузки</h3>
-        <div class="code">
-          <button class="copy" type="button">копировать</button>
-          <pre><code>serial → base revision → limine
-gdt + idt → syscalls → pmm
-vmm → heap → apic → drivers
-virtio → scheduler → vfs
-ext2 mounted at /mnt
-net → interrupts enabled
-<span class="c"># DHCP lease приходит асинхронно</span></code></pre>
-        </div>
-        <h3>Цифры</h3>
-        <ul>
-          <li><b>1280×800</b> — framebuffer, 32 bpp</li>
-          <li><b>8×18</b> — ячейка антиалиасного Fira Code</li>
-          <li><b>~1 кГц</b> — тик вытесняющего планировщика</li>
-          <li><b>0</b> — внешних сетевых крейтов</li>
-          <li><b>4</b> — запиненных корневых CA для TLS</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ── honesty ─────────────────────────────────────────────────────────── -->
 <section class="section" id="security">
   <div class="wrap">
@@ -482,42 +503,6 @@ net → interrupts enabled
     <div class="warn-box reveal">
       <span class="glyph" aria-hidden="true">⚠</span>
       <div><b>pagh — хобби/учебное ядро, а не граница безопасности.</b> Цепочка TLS + OpenPGP + digest аутентифицирует <em>пакеты</em> против враждебного зеркала; она не сдерживает враждебный локальный код. Не запускайте недоверенные бинарники и не выставляйте это ядро в сеть, которую не контролируете. <a href="https://github.com/ccclosed/Pagh-OS/blob/main/docs/security-model.md" target="_blank" rel="noopener">Полная модель →</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- ── tests ───────────────────────────────────────────────────────────── -->
-<section class="section" id="tests">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow">проверяемость</span>
-        <h2>Проверяется, а не декларируется</h2>
-        <p class="lede">Шесть гейтов на каждый коммит: форматирование, debug- и release-сборка, host-тесты, unsafe-policy и сверка утверждений AGENTS.md с деревом.</p>
-      </div>
-      <a class="link-more" href="https://github.com/ccclosed/Pagh-OS/blob/main/tools/README.md" target="_blank" rel="noopener">tools/README.md →</a>
-    </div>
-
-    <div class="stats reveal">
-      <div class="stat"><b>561</b><span>host property-тестов, 0 падений</span></div>
-      <div class="stat"><b>6</b><span>CI-гейтов на каждый коммит</span></div>
-      <div class="stat"><b>~1 кГц</b><span>тик вытесняющего планировщика</span></div>
-      <div class="stat"><b>24 с</b><span>демо: boot, shell, paint, nano+</span></div>
-    </div>
-
-    <div class="cards-3">
-      <article class="card reveal">
-        <div class="card-head"><span class="glyph" aria-hidden="true">✓</span><h3>selftest в ядре</h3><span class="meta">serial</span></div>
-        <p>Команда <code>selftest</code> гоняет property/regression-набор против живого состояния ядра: PMM, VMM, ext2, VFS, планировщик, сигналы, парсеры TLS/apt. Вердикт печатается машинно-проверяемым на serial.</p>
-      </article>
-      <article class="card reveal">
-        <div class="card-head"><span class="glyph" aria-hidden="true">⌗</span><h3>host property-тесты</h3><span class="meta">proptest</span></div>
-        <p>Чистая логика ядра подключается в <code>host-tests/</code> через <code>#[path]</code> — тесты исполняют те же файлы, которые компилирует ядро. Новый чистый модуль без свойства считается подозрительным.</p>
-      </article>
-      <article class="card reveal">
-        <div class="card-head"><span class="glyph" aria-hidden="true">▶</span><h3>E2E в QEMU</h3><span class="meta">tools/e2e.py</span></div>
-        <p>Гостевой драйвер прогоняет сценарии <code>selftest</code>, <code>local-mirror</code>, <code>live-update</code>, <code>bigindex</code> и <code>shell</code>. Маркер <code>[BOOTID]</code> доказывает, что вердикт принадлежит именно этому прогону.</p>
-      </article>
     </div>
   </div>
 </section>
