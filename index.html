@@ -43,6 +43,12 @@
     </nav>
 
     <div class="nav-right">
+      <button class="icon-btn motion-btn" type="button" data-motion-toggle aria-label="Приостановить анимацию" title="Приостановить анимацию" hidden>
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/>
+          <path class="play" d="M4 2v12l10-6z"/>
+        </svg>
+      </button>
       <button class="theme-btn" type="button" data-theme-cycle title="Переключить тему (T)">
         <span class="theme-dot" aria-hidden="true"></span>
         <span class="label">тема: <span data-theme-name>nord</span></span>
@@ -66,7 +72,7 @@
 
 <!-- ── hero ────────────────────────────────────────────────────────────── -->
 <section class="hero" id="top">
-  <div class="hero-pixels" aria-hidden="true"></div>
+  <div class="hero-pixels" aria-hidden="true"><canvas class="pixel-wave"></canvas></div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <a class="announce" href="https://github.com/ccclosed/Pagh-OS/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
@@ -93,15 +99,31 @@
 
     <div class="hero-visual" aria-label="Рабочий стол pagh OS">
       <div class="visual-glow" aria-hidden="true"></div>
-      <div class="visual-index" aria-hidden="true">PAGH SYSTEM / 01</div>
+      <div class="visual-index" aria-hidden="true"><span>PAGH SYSTEM / <span data-screen-index>01</span></span></div>
       <div class="screen-shell">
         <div class="screen-bar">
           <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>pagh — рабочий стол</span>
+          <span>pagh — <span data-screen-title>рабочий стол</span></span>
           <span class="screen-status"><i></i> QEMU / UEFI</span>
         </div>
         <img src="assets/img/desktop-concept.png" alt="Рабочий стол pagh OS с окнами и панелью приложений" width="1280" height="800" fetchpriority="high">
-        <div class="screen-foot"><span>FRAMEBUFFER</span><span>1280 × 800</span></div>
+        <div class="screen-foot">
+          <div class="screen-apps" role="group" aria-label="Экраны pagh" hidden>
+            <button type="button" aria-pressed="true">
+              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.5h13v9h-13zM8 12v2M5 14h6"/></svg>Стол
+            </button>
+            <button type="button" aria-pressed="false" data-app="shell">
+              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="m2 3 5 5-5 5m6 0h6"/></svg>Shell
+            </button>
+            <button type="button" aria-pressed="false" data-app="paint">
+              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h3l9-9-3-3-9 9zM9 4l3 3"/></svg>Paint
+            </button>
+            <button type="button" aria-pressed="false" data-app="nano">
+              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h10v13H3zM5 5h6M5 8h6M5 11h4"/></svg>nano+
+            </button>
+          </div>
+          <span>1280 × 800</span>
+        </div>
       </div>
       <div class="visual-chip chip-one"><span class="chip-mark">✳</span><span><b>свой compositor</b><small>окна · панели · ввод</small></span></div>
       <div class="visual-chip chip-two"><span class="chip-mark">⌘</span><span><b>ядро на Rust</b><small>без стандартной библиотеки</small></span></div>
@@ -127,7 +149,9 @@
     </div>
 
     <figure class="demo-card reveal">
-      <img src="assets/img/demo.gif" alt="Запись pagh в QEMU: desktop-композитор и терминальное окно" width="960" height="600" loading="lazy">
+      <video src="assets/img/demo.mp4" poster="assets/img/demo-poster.webp" aria-label="Запись pagh в QEMU с рабочим столом и терминалом" width="1280" height="800" preload="none" muted playsinline loop controls>
+        <a href="assets/img/demo.mp4">Смотреть демо в QEMU</a>
+      </video>
       <figcaption class="demo-meta">
         <span><b>Демо из QEMU</b> — desktop, композитор, терминал</span>
         <span><a href="https://github.com/ccclosed/Pagh-OS/blob/main/docs/demo.mp4" target="_blank" rel="noopener">docs/demo.mp4 ↗</a> · <a href="https://github.com/ccclosed/Pagh-OS/blob/main/docs/demo.gif" target="_blank" rel="noopener">gif</a></span>
@@ -136,15 +160,15 @@
 
     <div class="shots">
       <button class="shot" type="button" data-full="assets/img/shell.png" data-title="Интерактивный shell">
-        <img src="assets/img/shell.png" alt="Консоль pagh: ifconfig, ls, cat и цветной prompt" width="1280" height="800" loading="lazy">
+        <img id="shell" src="assets/img/shell.png" alt="Консоль pagh: ifconfig, ls, cat и цветной prompt" width="1280" height="800" loading="lazy">
         <figcaption><span>Shell: prompt, история, completion</span><span>console</span></figcaption>
       </button>
       <button class="shot" type="button" data-full="assets/img/paint.png" data-title="Приложение paint">
-        <img src="assets/img/paint.png" alt="Окно paint: палитра, инструменты и нарисованные фигуры" width="1280" height="800" loading="lazy">
+        <img id="paint" src="assets/img/paint.png" alt="Окно paint: палитра, инструменты и нарисованные фигуры" width="1280" height="800" loading="lazy">
         <figcaption><span>paint: окно, палитра, инструменты</span><span>ring 3</span></figcaption>
       </button>
       <button class="shot" type="button" data-full="assets/img/nano.png" data-title="Редактор nano+">
-        <img src="assets/img/nano.png" alt="Полноэкранный редактор nano+ с файловым деревом" width="1280" height="800" loading="lazy">
+        <img id="nano" src="assets/img/nano.png" alt="Полноэкранный редактор nano+ с файловым деревом" width="1280" height="800" loading="lazy">
         <figcaption><span>nano+: дерево файлов, undo</span><span>fullscreen</span></figcaption>
       </button>
       <button class="shot" type="button" data-full="assets/img/settings.png" data-title="Панель settings">
@@ -228,7 +252,7 @@
       <a class="link-more" href="https://github.com/ccclosed/Pagh-OS/blob/main/src/README.md" target="_blank" rel="noopener">src/README.md →</a>
     </div>
 
-    <div class="feature-grid reveal">
+    <div class="feature-grid">
       <article class="feature">
         <div class="feature-top"><span class="glyph" aria-hidden="true">▛</span><h3>Ядро и память</h3><span class="tag">arch · memory</span></div>
         <p>GDT/IDT/TSS/IST, битмапный PMM, 4-уровневый VMM с <code>map_mmio</code>, куча на galloc, ACPI (MADT), LAPIC и I/O APIC. SSE включается для ring 3, само ядро — soft-float.</p>

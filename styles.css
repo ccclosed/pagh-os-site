@@ -163,9 +163,11 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 80px;
   -webkit-text-size-adjust: 100%;
+}
+html[data-motion="on"] {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -307,7 +309,7 @@ p {
   line-height: 1;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.18s ease;
 }
 .btn:hover {
   text-decoration: none;
@@ -430,6 +432,14 @@ p {
   width: 17px;
   height: 17px;
 }
+.motion-btn[hidden],
+.motion-btn .play,
+[data-motion="off"] .motion-btn .pause {
+  display: none;
+}
+[data-motion="off"] .motion-btn .play {
+  display: block;
+}
 
 .theme-btn {
   height: 34px;
@@ -476,17 +486,16 @@ p {
 
 .hero-pixels {
   position: absolute;
-  inset: -56px 0 0;
-  opacity: var(--pix-alpha);
-  pointer-events: none;
+  inset: 56px 0 0;
   z-index: 0;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 88%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 88%);
+  pointer-events: none;
+  contain: strict;
 }
 .hero-pixels::before {
   content: "";
   position: absolute;
   inset: 0;
+  opacity: calc(var(--pix-alpha) * 0.65);
   background-color: var(--pix-color, var(--accent));
   -webkit-mask-image: url("assets/pixels.svg");
   mask-image: url("assets/pixels.svg");
@@ -495,10 +504,20 @@ p {
   -webkit-mask-repeat: repeat;
   mask-repeat: repeat;
 }
+.pixel-wave {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 0%, rgb(0 0 0 / 0.28) 40%, #000 78%);
+  mask-image: radial-gradient(ellipse at center, transparent 0%, rgb(0 0 0 / 0.28) 40%, #000 78%);
+  opacity: 0.8;
+}
 
 .hero-inner,
 .hero-bottom {
   position: relative;
+  z-index: 1;
   display: grid;
   align-items: center;
 }
@@ -638,6 +657,7 @@ p {
 .screen-shell {
   border: 1px solid var(--border-strong);
   background: var(--panel);
+  overflow: hidden;
 }
 .screen-shell img {
   width: 100%;
@@ -671,9 +691,44 @@ p {
 }
 .screen-foot {
   justify-content: space-between;
-  padding: 7px 12px;
+  min-height: 48px;
+  padding: 6px 10px;
   color: var(--muted);
   font-size: 11px;
+}
+.screen-apps:not([hidden]) {
+  display: flex;
+  gap: 4px;
+}
+.screen-apps button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 9px;
+  min-height: 34px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+.screen-apps svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.screen-apps button:hover {
+  color: var(--text);
+}
+.screen-apps button[aria-pressed="true"] {
+  border-color: var(--border-strong);
+  border-bottom-color: var(--accent-bright);
+  background: var(--panel-2);
+  color: var(--accent-bright);
 }
 .visual-chip {
   display: flex;
@@ -1055,11 +1110,10 @@ li code,
 }
 .demo-card video {
   display: block;
-  width: 100%;
-  border: 1px solid var(--border);
-  background: var(--shot-bg);
+  height: auto;
+  aspect-ratio: 8 / 5;
 }
-.demo-card img,
+.demo-card video,
 .shot img {
   width: 100%;
   border: 1px solid var(--border);
@@ -1096,7 +1150,7 @@ li code,
   text-align: left;
   font: inherit;
   color: inherit;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, transform 0.18s ease;
 }
 .shot:hover {
   border-color: var(--accent);
@@ -1387,30 +1441,69 @@ dialog.lightbox button {
   font-size: 11.5px;
 }
 
-/* --- reveal -------------------------------------------------------------- */
+/* --- motion -------------------------------------------------------------- */
 
-.reveal {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+@keyframes enter {
+  from { opacity: 0; transform: translateY(12px); }
 }
-.reveal.in {
-  opacity: 1;
-  transform: none;
+@keyframes pulse {
+  0% { opacity: 0.65; transform: scale(1); }
+  65%, 100% { opacity: 0; transform: scale(2.6); }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: scroll()) {
+  [data-motion="on"] .nav::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+}
+.hero.is-live .announce-live::after,
+.hero.is-live .screen-status i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  outline: 1px solid var(--ok);
+  outline-offset: 1px;
+  animation: pulse 2.8s ease-out infinite;
+}
+.hero.is-live .screen-status i::after {
+  animation-delay: -1.4s;
+}
+[data-motion="on"] dialog[open],
+[data-motion="on"] .nav.open .nav-links {
+  animation: enter 0.2s ease-out;
+}
+[data-motion="on"] :is(.btn, .shot, .icon-btn, .theme-btn, .screen-apps button):active {
+  transform: scale(0.96);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-motion="on"] :is(.shot, .btn):hover:not(:active) {
+    transform: translateY(-3px);
   }
-  * {
-    transition-duration: 0.001ms !important;
+  .theme-dot, .announce .arrow, .feature .glyph {
+    transition: transform 0.22s ease;
   }
+  [data-motion="on"] .theme-btn:hover .theme-dot {
+    transform: rotate(90deg);
+  }
+  [data-motion="on"] .announce:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+  [data-motion="on"] .feature:hover .glyph {
+    transform: translateY(-2px) scale(1.15);
+  }
+}
+[data-motion="off"] * {
+  transition-duration: 0s !important;
 }
 
 /* --- responsive ---------------------------------------------------------- */
@@ -1501,6 +1594,9 @@ dialog.lightbox button {
   }
   .nav-links {
     display: none;
+  }
+  .screen-apps button {
+    min-height: 40px;
   }
   .nav-toggle {
     display: inline-flex;
@@ -1635,6 +1731,21 @@ dialog.lightbox button {
 }
 
 @media (max-width: 480px) {
+  .screen-foot > span {
+    display: none;
+  }
+  .screen-foot {
+    padding: 5px;
+    min-height: 50px;
+  }
+  .screen-apps {
+    width: 100%;
+  }
+  .screen-apps button {
+    flex: 1;
+    padding: 0;
+    gap: 4px;
+  }
   .chip-mark {
     display: none;
   }
@@ -1648,9 +1759,16 @@ dialog.lightbox button {
   }
 }
 
+@media (max-width: 410px) {
+  .brand .ver {
+    display: none;
+  }
+}
 @media (max-width: 370px) {
-  .brand .ver,
   .screen-dots {
     display: none;
+  }
+  .nav-right {
+    gap: 4px;
   }
 }
